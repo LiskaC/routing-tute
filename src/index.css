@@ -109,3 +109,64 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* ── Layout ── */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* NavLink adds this class automatically when the route is active */
+.nav-links a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.main {
+  padding: 48px 32px;
+  text-align: left;
+  max-width: 720px;
+}
+
+/* ── Blog ── */
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.post-list a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post-list a:hover {
+  text-decoration: underline;
+}
