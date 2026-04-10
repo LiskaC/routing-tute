@@ -3,8 +3,6 @@
 // ============================================================
 // React Router needs to know about every page in your app.
 
-
-
 // We describe them as an array of route objects and hand
 // that array to createBrowserRouter().
 //
@@ -24,6 +22,13 @@ import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import NotFound from './pages/NotFound'
 import './index.css'
+// TODO - check here for the simplen example we wrote during class
+// import { router } from './router'
+
+// In your app component code, use a 'NavLink' kmported from react-router
+// to link to the different pages created in your browser router
+// e.g. <NavLink to="/about">About</NavLink>
+// check how this is done in the Layout component in src/components/Layout.tsx
 
 const router = createBrowserRouter([
   {
@@ -35,9 +40,9 @@ const router = createBrowserRouter([
     path: '/',
     Component: Layout,
 
-    // errorElement is shown whenever any child route throws —
+    // ErrorBoundary is shown whenever any child route throws —
     // including when the user visits a URL that doesn't exist.
-    errorElement: <NotFound />,
+    ErrorBoundary: NotFound,
 
     children: [
       // ── STEP 2: Basic routes ──────────────────────────────
@@ -73,9 +78,6 @@ const router = createBrowserRouter([
   },
 ])
 
-// RouterProvider plugs the router into the React tree.
-// Everything inside it can now use hooks like useParams,
-// useNavigate, and components like <Link> and <NavLink>.
 const root = document.getElementById('root')!
 
 ReactDOM.createRoot(root).render(
